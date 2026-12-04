@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiMind AI - Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== HERO SECTION STYLES (Your Modifications) ========== */
+    .hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1a1a2e 0%, var(--bg) 100%);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(to bottom, #fff, #666);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text2);
+      max-width: 600px;
+      margin-bottom: 40px;
+      min-height: 1.6em; 
+    }
+
+    /* Typing Animation */
+    .typing-text::after {
+      content: '|';
+      animation: blink 0.7s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .btn-start {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      padding: 18px 45px;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      z-index: 10;
+    }
+
+    .btn-start:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Floating Agents Icons */
+    .floating-agents {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .f-agent {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .f-1 { top: 20%; left: 15%; animation-delay: 0s; border-color: var(--manager); }
+    .f-2 { top: 15%; right: 20%; animation-delay: 1s; border-color: var(--research); }
+    .f-3 { bottom: 25%; left: 10%; animation-delay: 2s; border-color: var(--writer); }
+    .f-4 { bottom: 20%; right: 15%; animation-delay: 3s; border-color: var(--critic); }
+    .f-5 { top: 50%; right: 5%; animation-delay: 4s; border-color: var(--final); }
+
+    /* Navbar Styles (Your Modifications) */
+    .nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo img { height: 100px; }
+
+    /* ========== HOW IT WORKS & BLUEPRINTS (Dashboard Styles) ========== */
+    .dashboard-container {
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .process-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 80px;
+    }
+
+    .process-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 20px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-bottom: 4px solid var(--step-color);
+    }
+
+    .process-card:hover {
+      transform: translateY(-10px);
+      background: var(--bg3);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--step-color);
+      color: var(--bg);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .grid-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .blueprint-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .blueprint-card:hover {
+      border-color: var(--manager);
+      transform: translateY(-5px);
+      background: var(--bg3);
+    }
+
+    .card-icon { font-size: 30px; margin-bottom: 15px; display: block; }
+    .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .card-desc { font-size: 13px; color: var(--text3); line-height: 1.6; }
+    .process-arrow { font-size: 24px; color: var(--text3); }
+
+    @media (max-width: 1024px) {
+      .process-arrow { display: none; }
+      .nav { padding: 0 20px; }
+    }
+    /* حل مشكلة السكرول - ضروري جداً */
+html, body {
+  height: auto !important;
+  overflow: auto !important;
+}
+
+/* تنسيق قسم How It Works */
+.how-it-works {
+    padding: 100px 20px;
+    background: var(--bg);
+}
+
+.process-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--text);
+}
+
+.process-timeline {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.step-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    border-bottom: 4px solid var(--step-color); /* تلوين الحافة حسب الوكيل */
+}
+
+.step-card:hover {
+    transform: translateY(-10px);
+    background: var(--bg3);
+    border-color: var(--step-color);
+}
+
+.step-num {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--step-color);
+    color: var(--bg);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.step-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.step-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: 13px;
+    color: var(--text3);
+    line-height: 1.6;
+}
+
+/* لوحة الـ Blueprints نزلها تحت شوي عشان ما تلزق */
+.grid-section {
+    margin-top: 50px;
+}
+/* ========== MEET THE AGENTS STYLES ========== */
+.agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.agent-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+}
+
+/* تأثير الإضاءة الخلفية عند الـ Hover */
+.agent-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--agent-color);
+    filter: blur(60px);
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+}
+
+.agent-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--agent-color);
+    background: var(--bg3);
+}
+
+.agent-card:hover .agent-glow {
+    width: 150px;
+    height: 150px;
+    opacity: 0.15;
+}
+
+.agent-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.agent-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--agent-color); /* كل اسم وكيل بلونه */
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+.agent-tagline {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 15px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+.agent-bio {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+/* ========== WHY MULTIMIND SECTION STYLES ========== */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.why-card {
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    text-align: left;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--manager);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.1);
+}
+
+/* تأثير الخط الملون في أعلى الكارد عند الـ Hover */
+.why-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--manager), var(--research));
+    transition: width 0.4s ease;
+}
+
+.why-card:hover::before {
+    width: 100%;
+}
+
+.why-icon-wrap {
+    font-size: 32px;
+    background: var(--bg4);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border2);
+}
+
+.why-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.why-card p {
+    font-size: 14px;
+    color: var(--text3);
+    line-height: 1.7;
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 768px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ========== LIVE DEMO PREVIEW STYLES ========== */
+.demo-window {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    border-color: var(--border2);
+}
+
+.demo-header {
+    background: var(--bg3);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.demo-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.demo-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.demo-dots span:nth-child(1) { background: #ff5f56; }
+.demo-dots span:nth-child(2) { background: #ffbd2e; }
+.demo-dots span:nth-child(3) { background: #27c93f; }
+
+.demo-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.demo-content {
+    height: 400px; /* طول مناسب للمعروض */
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+}
+
+/* تنسيق الرسائل */
+.demo-message {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    animation: fadeSlideUp 0.5s ease forwards;
+}
+
+.demo-icon {
+    font-size: 20px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.demo-message p {
+    background: var(--bg3);
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    max-width: 80%;
+    border: 1px solid var(--border);
+}
+
+/* ألوان ورسالة اليوزر */
+.user-msg { justify-content: flex-end; }
+.user-msg p {
+    background: linear-gradient(135deg, var(--manager), var(--research));
+    color: white;
+    border: none;
+}
+
+/* مؤشر الكتابة والكرسر */
+.demo-typing {
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.demo-cursor {
+    animation: blink 0.7s infinite;
+    color: var(--manager);
+    font-weight: bold;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* أنيميشن ظهور الرسائل */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ========== TEAM SECTION STYLES ========== */
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.team-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    text-align: center;
+    width: 280px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--manager);
+    background: var(--bg3);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+}
+
+.member-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 3px solid var(--border2);
+    transition: border-color 0.3s;
+}
+
+.team-card:hover .member-photo {
+    border-color: var(--manager);
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* عشان الصورة ما تمط وتطلع مرتبة */
+}
+
+.team-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.member-role {
+    font-size: 14px;
+    color: var(--manager); /* لون الدور الوظيفي بلون المدير */
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.member-social {
+    font-size: 12px;
+    color: var(--text3);
+    background: var(--bg4);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+/* ========== CALL TO ACTION STYLES ========== */
+.final-cta {
+    padding: 100px 0;
+    background: radial-gradient(circle at bottom, var(--manager-bg), var(--bg));
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.cta-content {
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeSlideUp 0.8s ease;
+}
+
+.cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.cta-subtitle {
+    font-size: 1.2rem;
+    color: var(--text2);
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+/* زر الـ CTA الكبير */
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 20px 50px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+}
+
+.btn-cta:hover {
+    transform: scale(1.08);
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.5);
+}
+
+.btn-arrow {
+    transition: transform 0.3s ease;
+}
+
+.btn-cta:hover .btn-arrow {
+    transform: translateX(8px);
+}
+
+.cta-footer-note {
+    margin-top: 30px;
+    font-size: 13px;
+    color: var(--text3);
+}
+
+.simple-footer {
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+}
+/* ========== FOOTER & BACK TO TOP STYLES ========== */
+
+/* تصغير الفوتر ليكون في نهاية الصفحة تماماً */
+.simple-footer {
+    padding: 10px; /* تقليل الحشوة من 40px إلى 15px */
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--bg);
+}
+
+/* تصميم زر العودة للأعلى */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: var(--final); /* استخدام لون الوكيل Final الأصفر */
+    color: var(--bg);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 1000;
+    opacity: 0; /* مخفي في البداية */
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.5);
+}
+
+.arrow-up {
+    transform: translateY(-1px);
+}
+/* تنسيق الزر في أعلى اليمين */
+.btn-auth-trigger {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-auth-trigger:hover {
+  background: var(--manager);
+  border-color: var(--manager);
+  box-shadow: 0 0 15px var(--manager-border);
+}
+
+/* تنسيق الـ Modal (النافذة المنبثقة) */
+.auth-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: none; /* مخفي افتراضياً */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.auth-overlay.active { display: flex; }
+
+.close-modal {
+  position: absolute;
+  top: 15px; right: 20px;
+  background: none; border: none;
+  color: var(--text3);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ========== إصلاح حاوية الـ Login ========== */
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: var(--bg2); /* الخلفية الداكنة */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  text-align: center;
+  position: relative;
+  /* التحريك */
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.auth-overlay.active .auth-container { 
+  transform: scale(1); 
+}
+
+/* تنسيق اللوجو داخل الـ Login */
+.auth-logo {
+  margin-bottom: 30px;
+}
+
+.auth-logo img {
+  width: 150px; /* حجم معقول */
+  filter: drop-shadow(0 0 10px var(--manager));
+}
+
+/* تأكد من وجود تنسيق الـ Tabs والأزرار داخل الـ Modal */
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: var(--bg3);
+  padding: 5px;
+  border-radius: var(--radius-sm);
+}
+
+.auth-form {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-form.active {
+  display: flex;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px 15px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  outline: none;
+}
+
+.auth-submit {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border: none;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+}
+/* */
+.auth-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+/* اللوجو الدائري المتناسق مع النافبار */
+.auth-logo-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--final); /* لون الوكيل الذهبي */
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    background: var(--bg3);
+}
+
+.auth-logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.auth-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+/* تنسيق جملة "don't have an account?" */
+.auth-switch-text {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 15px;
+    margin-top: 5px;
+}
+
+.auth-switch-text span {
+    color: var(--manager);
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    transition: 0.3s;
+}
+
+.auth-switch-text span:hover {
+    color: var(--text);
+}
+
+/* إلغاء الـ Tabs القديمة */
+.auth-tabs { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" style="height: 100px; padding: 0 40px; display: flex; align-items: center;">
+    <div class="nav-logo" style="width: 100px; height: 100px; border-radius: 50%; overflow: hidden; border: 3px solid var(--final); box-shadow:  0 10px 30px rgba(59, 130, 246, 0.3);">
+        <img src="assets/brand/multimind-ai-logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    <div class="nav-auth">
+      <button class="btn-auth-trigger" onclick="openAuthModal()">Login / Sign Up</button>
+    </div>
+</nav>
+
+  <header class="hero">
+    <div class="floating-agents">
+      <div class="f-agent f-1">🎯</div>
+      <div class="f-agent f-2">🔬</div>
+      <div class="f-agent f-3">✍️</div>
+      <div class="f-agent f-4">🔍</div>
+      <div class="f-agent f-5">⭐</div>
+    </div>
+
+    <h1 class="hero-title">MultiMind AI</h1>
+    
+    <p class="hero-subtitle">
+      <span id="typing-text" class="typing-text"></span>
+    </p>
+
+    <a href="workspace.html" class="btn-start">
+      🚀 Start Thinking
+    </a>
+  </header>
+<main>
+
+ <section class="how-it-works">
+   <section class="dashboard-container">
+    <div class="section-label" style="text-align: center;">The Team</div>
+    <h2 class="process-title">Meet the Minds</h2>
+    
+    <div class="agents-grid">
+        <div class="agent-card" style="--agent-color: var(--manager)">
+            <div class="agent-glow"></div>
+            <div class="agent-icon">🧠</div>
+            <h3>Manager</h3>
+            <p class="agent-tagline">"Plans everything"</p>
+            <p class="agent-bio">Orchestrating the team and setting the strategic execution plan.</p>
+        </div>
+
+        <div class="agent-card" style="--agent-color: var(--research)">
+            <div class="agent-glow"></div>
+            <div class="agent-icon">🔬</div>
+            <h3>Research</h3>
+            <p class="agent-tagline">"Finds insights"</p>
+            <p class="agent-bio">Gathering relevant facts, context, and best practices from deep data.</p>
+        </div>
+
+        <div class="agent-card" style="--agent-color: var(--writer)">
+            <div class="agent-glow"></div>
+            <div class="agent-icon">✍️</div>
+            <h3>Writer</h3>
+            <p class="agent-tagline">"Creates solutions"</p>
+            <p class="agent-bio">Crafting comprehensive drafts with a clear narrative and impact.</p>
+        </div>
+
+        <div class="agent-card" style="--agent-color: var(--critic)">
+            <div class="agent-glow"></div>
+            <div class="agent-icon">🔍</div>
+            <h3>Critic</h3>
+            <p class="agent-tagline">"Challenges ideas"</p>
+            <p class="agent-bio">Reviewing for quality, accuracy, and completeness to ensure perfection.</p>
+        </div>
+
+        <div class="agent-card" style="--agent-color: var(--final)">
+            <div class="agent-glow"></div>
+            <div class="agent-icon">⭐</div>
+            <h3>Final</h3>
+            <p class="agent-tagline">"Delivers perfection"</p>
+            <p class="agent-bio">Compiling and delivering the final polished output for your request.</p>
+        </div>
+    </div>
+</section>
+<section class="dashboard-container" style="padding-top: 40px; padding-bottom: 100px;">
+    <div class="section-label" style="text-align: center;">Why Choose Us</div>
+    <h2 class="process-title">What Makes Us Different</h2>
+    
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon-wrap">🤝</div>
+            <h3>Multi-Agent Collaboration</h3>
+            <p>5 specialized agents (Manager, Research, Writer, Critic, Final) work together in real-time to solve complex problems from research to final output.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon-wrap">⏳</div>
+            <h3>Real-time Thinking</h3>
+            <p>Watch the AI agents think live with character-by-character reveal and a blinking cursor, simulating a real human discussion.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon-wrap">🔄</div>
+            <h3>Iterative Improvement</h3>
+            <p>A continuous loop where agents analyze, collaborate, and the Critic reviews the work to ensure the highest quality before delivery.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon-wrap">🧠</div>
+            <h3>Human-like Teamwork</h3>
+            <p>The system mimics a professional business team, where each role is isolated to focus on its expertise for more accurate results.</p>
+        </div>
+    </div>
+</section>
+<section class="dashboard-container preview-section" style="padding-top: 0; padding-bottom: 120px;">
+    <div class="section-label" style="text-align: center;">Live Demo</div>
+    <h2 class="process-title">Watch the Minds Collaborate</h2>
+
+    <div class="demo-window">
+        <div class="demo-header">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <div class="demo-title">MultiMind AI - Simulation Workspace</div>
+        </div>
+        
+        <div class="demo-content" id="demo-chat-container">
+            <div class="demo-message user-msg">
+                <span class="demo-icon">👤</span>
+                <p>MultiMind, analyze marketing trends for AI in 2024.</p>
+            </div>
+
+            <div id="dynamic-agent-messages"></div>
+
+            <div id="demo-typing-indicator" class="demo-typing" style="display: none;">
+                <span id="typing-agent-icon"></span>
+                <span id="typing-agent-name"></span> is thinking<span class="demo-cursor">|</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="dashboard-container" style="padding-top: 0; padding-bottom: 120px;">
+    <div class="section-label" style="text-align: center;">Our Creators</div>
+    <h2 class="process-title">The Minds Behind MultiMind</h2>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="member-photo">
+                <img src="assets/team/abdullah.jpeg" alt="Abdullah"> </div>
+            <h3>Abdullah</h3>
+            <p class="member-role">Agent Developer</p>
+            <div class="member-social">
+                <span>💻 AI Expert</span>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="member-photo">
+                <img src="assets/team/motasem.jpeg" alt="Motasem"> </div>
+            <h3>Motasem</h3>
+            <p class="member-role">Backend Developer</p>
+            <div class="member-social">
+                <span>⚙️ System Architect</span>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="member-photo">
+                <img src="assets/team/salem.jpeg" alt="Salem"> </div>
+            <h3>Salem</h3>
+            <p class="member-role">Frontend Developer</p>
+            <div class="member-social">
+                <span>🎨 UI/UX Designer</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="final-cta">
+    <div class="dashboard-container">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Transform Your Workflow?</h2>
+            <p class="cta-subtitle">"Start building with AI teams"</p>
+            
+            <a href="workspace.html" class="btn-cta">
+                <span>Start Now</span>
+                <span class="btn-arrow">→</span>
+            </a>
+            
+            <p class="cta-footer-note">Join Abdullah, Motasem, and Salem in the future of AI collaboration.</p>
+        </div>
+    </div>
+</section>
+  </main>
+
+  <script>
+    const textElement = document.getElementById('typing-text');
+    const phrases = [
+      "Not just AI. A team of minds solving your problems.",
+      "Watch AI agents think, collaborate, and deliver."
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function type() {
+      const currentPhrase = phrases[phraseIndex];
+      if (isDeleting) {
+        textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typeSpeed = 2000; 
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeSpeed = 500;
+      }
+      setTimeout(type, typeSpeed);
+    }
+
+    document.addEventListener('DOMContentLoaded', type);
+  </script>
+  <button id="back-to-top" class="back-to-top" title="Back to Top">
+    <span class="arrow-up">↑</span>
+</button>
+
+<footer class="simple-footer">
+    <p>© 2026 MultiMind AI. Built for the future of teamwork.</p>
+</footer>
+<script src="dashboard-demo.js"></script>
+
+<div id="auth-overlay" class="auth-overlay" onclick="closeAuthModal(event)">
+  <div class="auth-container" onclick="event.stopPropagation()">
+    <button class="close-modal" onclick="closeAuthModal(event)">×</button>
+    
+    <div class="auth-logo-wrap">
+      <div class="auth-logo-circle">
+        <img src="assets/brand/multimind-ai-logo.png" alt="MultiMind AI Logo">
+      </div>
+    </div>
+
+    <form id="login-form" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+      <h2 class="auth-title">Welcome Back</h2>
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" class="auth-input" placeholder="name@company.com" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" class="auth-input" placeholder="••••••••" required>
+      </div>
+      
+      <p class="auth-switch-text">
+        don't have an account? <span onclick="switchTab('signup')">Sign Up</span>
+      </p>
+      
+      <button type="submit" class="auth-submit">Enter MultiMind</button>
+    </form>
+
+    <form id="signup-form" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+      <h2 class="auth-title">Create Account</h2>
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" class="auth-input" placeholder="John Doe" required>
+      </div>
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" class="auth-input" placeholder="name@company.com" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" class="auth-input" placeholder="••••••••" required>
+      </div>
+
+      <p class="auth-switch-text">
+        Already have an account? <span onclick="switchTab('login')">Login</span>
+      </p>
+
+      <button type="submit" class="auth-submit">Create Account</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

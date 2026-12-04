@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Dream Team</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside id="sidebar">
+
+      <!-- Logo -->
+      <div class="logo">
+        <nav class="nav" style="height: 100px; padding: 0 20px; display: flex; align-items: center;">
+    <div class="nav-logo" style="width: 85px; height: 85px; border-radius: 50%; overflow: hidden; border: 3px solid var(--final); box-shadow:  0 10px 30px rgba(59, 130, 246, 0.3);">
+        <img src="assets/brand/multimind-ai-logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+</nav>
+        <div class="logo-text">
+          <h1>MultiMind AI</h1>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="tagline">
+        <strong>5 specialized agents</strong> work together in real-time to solve your problem — from research to final output.
+      </div>
+
+      <!-- Prompt Input -->
+      <div class="input-section">
+        <div class="section-label">Your Prompt</div>
+        <div class="input-wrap">
+          <textarea
+            id="prompt"
+            placeholder="Describe your problem or task... The team will collaborate to solve it."
+          ></textarea>
+          <button class="btn-generate" id="btn-gen">
+            <span class="btn-icon">🚀</span>
+            <span class="btn-text">Launch the Team</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Example Prompts -->
+      <div class="examples-section">
+        <div class="section-label">Try an example</div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-section">
+        <div class="section-label">Controls</div>
+        <div class="controls">
+          <div class="control-row">
+            <span class="control-label">Show agent steps</span>
+            <div class="toggle-btn on" id="toggle-steps">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Speed</span>
+            <div class="speed-btns">
+              <button class="speed-btn" data-speed="slow">Slow</button>
+              <button class="speed-btn active" data-speed="normal">Normal</button>
+              <button class="speed-btn" data-speed="fast">Fast</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agents Legend -->
+      <div class="agents-section">
+        <div class="section-label">The Team</div>
+        <div class="agents-list" id="agents-list"></div>
+      </div>
+
+    </aside>
+
+    <!-- ========== MAIN PANEL ========== -->
+    <main id="main">
+
+      <!-- Topbar -->
+      <div id="topbar">
+        <div class="topbar-title">Live Agent Discussion</div>
+        <div class="live-indicator" id="live-ind">
+          <div class="pulse-dot"></div>
+          <span>Thinking live...</span>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div id="timeline">
+        <div class="timeline-steps" id="timeline-steps"></div>
+      </div>
+
+      <!-- Chat Area -->
+      <div id="chat">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">🤝</div>
+          <h2>Your Team is Ready</h2>
+          <p>Type a prompt on the left and launch the team. Watch 5 AI agents collaborate in real-time to solve your problem.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="agents.js"></script>
+  <script src="mockData.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiMind AI - Welcome</title>
+  <link rel="stylesheet" href="styles.css"> <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --manager: #3b82f6;
+    --research: #a855f7;
+    --final-gold: #f59e0b; /* اللون الذهبي الموحد */
+    --font-display: 'Syne', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background: radial-gradient(circle at center, #14141f 0%, var(--bg) 100%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #intro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .mini-logo {
+    width: 180px; 
+    height: 180px;
+    border-radius: 50%;
+    /* تم تغيير اللون للأصفر الذهبي */
+    border: 3px solid var(--final-gold); 
+    margin-bottom: 30px;
+    object-fit: cover;
+    animation: pulse 2s infinite;
+  }
+
+  #typewriter-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 3rem); 
+    min-height: 1.5em;
+    color: #fff;
+  }
+
+  /* الكرسر اللي برمش - تم توحيد لونه مع اللوجو */
+  #typewriter-text::after {
+    content: "▋";
+    margin-left: 5px;
+    color: var(--final-gold);
+    animation: blink 0.8s infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* أنيميشن النبض باللون الذهبي */
+  @keyframes pulse { 
+    0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); } 
+    70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); } 
+    100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } 
+  }
+
+  .glass-btn {
+    margin-top: 40px;
+    padding: 16px 40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--manager), var(--research));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+  }
+</style>
+  <div id="intro-container">
+    <div class="logo-preview">
+       <img src="assets/brand/multimind-ai-logo.png" alt="Logo" class="mini-logo">
+    </div>
+    
+    <h1 id="typewriter-text"></h1>
+    
+    <button id="startBtn" class="glass-btn" style="display:none;">
+      <span>Enter Website</span>
+      <span class="btn-icon">🚀</span>
+    </button>
+  </div>
+
+  <audio id="typeSound" src="assets/audio/mechanical-keyboard-typing.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

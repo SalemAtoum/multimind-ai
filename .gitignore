@@ -1,0 +1,12 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.lnk
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
